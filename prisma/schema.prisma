@@ -17,8 +17,10 @@ model Album {
   titulo     String
   artista    String
   anio       Int
+  idGenero   Int? 
 
   canciones  Cancion[]
+  genero Genero? @relation(fields:[idGenero], references: [id], onDelete: Cascade)
 }
 
 model Cancion {
@@ -29,4 +31,11 @@ model Cancion {
   albumId   Int
 
   album Album @relation(fields: [albumId], references: [id], onDelete: Cascade)
+}
+
+model Genero {
+  id Int @id @default(autoincrement())
+  nombre String
+
+  albumes Album[]
 }

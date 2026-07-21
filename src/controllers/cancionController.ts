@@ -35,6 +35,13 @@ export const crearCancion = async (req: Request, res: Response) => {
 
     }
 
+    if (duracion < 30 || duracion > 600) {
+        return res.status(400).json({
+            error: "La duracion de la cancion debe estar entre los 30 y 600 segundos"
+        });
+
+    }
+
     try {
 
         const albumExiste = await prisma.album.findUnique({

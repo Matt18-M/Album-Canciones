@@ -6,7 +6,8 @@ export const obtenerAlbumes = async (req: Request, res: Response) => {
 
         const albumes = await prisma.album.findMany({
             include: {
-                canciones: true
+                canciones: true,
+                genero: true
             }
         });
 
@@ -23,9 +24,9 @@ export const obtenerAlbumes = async (req: Request, res: Response) => {
 
 export const crearAlbum = async (req: Request, res: Response) => {
 
-    const { titulo, artista, anio } = req.body;
+    const { titulo, artista, anio, idGenero } = req.body;
 
-    if (!titulo || !artista || !anio) {
+    if (!titulo || !artista || !anio || !idGenero) {
 
         return res.status(400).json({
             error: 'Todos los campos son obligatorios'
@@ -39,7 +40,8 @@ export const crearAlbum = async (req: Request, res: Response) => {
             data: {
                 titulo,
                 artista,
-                anio: Number(anio)
+                anio: Number(anio),
+                idGenero: Number(idGenero)
             }
         });
 
@@ -66,7 +68,8 @@ export const obtenerAlbumPorId = async (req: Request, res: Response) => {
                 id: Number(id)
             },
             include: {
-                canciones: true
+                canciones: true,
+                genero: true
             }
         });
 
@@ -93,7 +96,7 @@ export const obtenerAlbumPorId = async (req: Request, res: Response) => {
 export const actualizarAlbum = async (req: Request, res: Response) => {
 
     const { id } = req.params;
-    const { titulo, artista, anio } = req.body;
+    const { titulo, artista, anio, idGenero } = req.body;
 
     try {
 
@@ -104,7 +107,8 @@ export const actualizarAlbum = async (req: Request, res: Response) => {
             data: {
                 titulo,
                 artista,
-                anio: Number(anio)
+                anio: Number(anio),
+                idGenero: Number(idGenero)
             }
         });
 
